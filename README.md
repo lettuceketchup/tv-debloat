@@ -41,6 +41,7 @@ Out of scope: ads inside apps (YouTube's own player ads can't be removed by disa
   - `disabled.txt`: disabled packages, one per line, to reapply after a firmware update
   - Haier only: [reference.md](tvs/haier/reference.md) (the TV, its remote and its keys), `background-restricted.txt`, `bench/` results, `input-icons/` (Projectivy HDMI cards and the script that draws them), `quick-settings/` (screenshots and GIFs of the bar), `wallpapers/`
   - Hisense only: `package-notes.md`
+  - Redmi only: `hdmi-home/` (source, `build.sh` and APK of the HDMI home app)
 - [bench.sh](bench.sh): boot time, memory, app launch and home-screen jank benchmark over adb
 - [tv-quick-settings/](tv-quick-settings/): submodule ([lettuceketchup/tv-quick-settings](https://github.com/lettuceketchup/tv-quick-settings)). The Haier has no quick menu outside Live TV, so this app adds one: a bar over any app, opened from the remote, with backlight, warmth, picture and sound modes, colour-key presets, screen off and a sleep timer. Clone with `git clone --recurse-submodules`, or run `git submodule update --init`.
 
@@ -50,6 +51,7 @@ Out of scope: ads inside apps (YouTube's own player ads can't be removed by disa
 - **Haier:** debloat done and in daily use (4 batches, Projectivy, background restriction on 11 streaming apps). See `tvs/haier/changes.md`.
   - Projectivy is set up with a clock and date in the status bar and custom HDMI cards (HDMI 1 empty, 2 camera, 3 PS5 or PC, 4 Jio set-top box). The Bing "Photo of the Day" wallpaper plugin is installed, because Projectivy's Reddit source stays blurred on this network.
   - The tv-quick-settings release build is installed and in use. Projectivy's accessibility service is off, because it broke held volume; that also turned off Projectivy's button remapping.
+- **Redmi (2026-11-09):** done and confirmed working. Used only to reach the Jio box on HDMI 1, so almost everything was removed: 27 packages disabled, HDMI-CEC on, stock launcher replaced by a 12 KB home app (`tvs/redmi/hdmi-home/`) that jumps to HDMI 1 after boot and standby wake, with a Jio/Settings menu on later Home presses. The remote's PatchWall button is caught by an accessibility service in the same app and acts as Home. A quick-settings bar was dropped: apps can't change this TV's picture settings (vendor `tvserver` is blocked; Xiaomi's API calls do nothing), and the bootloader is locked. PatchWall itself can't be disabled (firmware re-enables it). See `tvs/redmi/changes.md`.
 - **Open on the Haier:**
   - In Projectivy, pick the new `hdmi1.png` and `hdmi3-ps5-pc.png` images for the HDMI 1 and HDMI 3 cards (the ports were mislabelled before 2026-11-03).
   - Test YouTube and Spotify casting. Spotify Connect may need `cmd appops set com.spotify.tv.android RUN_ANY_IN_BACKGROUND allow`.

@@ -34,6 +34,23 @@ Reference for the TV and its remote (settings keys, key codes, quirks, adb tips)
 | Developer options / USB debugging | On. adb authorized over Wi-Fi (2026-11-02). |
 | Remote | Haier HTR-U27E, Bluetooth (input device "HaierTV-RC"). Photo, buttons, key codes and how presses arrive: `tvs/haier/reference.md` |
 
+## TV 3: Redmi (Xiaomi)
+
+| Field | Value |
+|---|---|
+| Size | TBD |
+| Exact model number | `MiTV-AXFR0` (brand Redmi, product/device `rango`) |
+| OS / home screen | **Android TV**: stock launcher `com.google.android.tvlauncher` is the home app. Xiaomi PatchWall (`com.mitv.tvhome.atv`) is installed but not the home and not running. |
+| Android version / security patch | Android 11 (API 30), patch 2024-05-05 |
+| Display | 1280×720, 213 dpi |
+| Firmware / build | `Redmi/rango/rango:11/RTT0.210630.002/1986`, Amlogic T5D (`ro.board.platform=t5d`), 32-bit ARM (armeabi-v7a), 4 cores |
+| RAM / storage | **~1 GB RAM (~115 MB available 7 min after boot), swap 500 MB nearly full**; /data 4 GB, 1.3 GB used, 2.5 GB free |
+| Current state | Old and cheap; worst of the three on RAM. Baseline taken 2026-11-09, 7 min after boot: MemAvailable 117 MB, load average 23 (post-boot `dex2oat`). |
+| IP address | `192.168.29.214` (on the PC's Wi-Fi, not reserved in the router) |
+| Developer options / USB debugging | On. adb authorized over Wi-Fi (2026-11-09). |
+| Packages | 111 at start (108 system, 3 third-party: JioTV+, Hotstar, Xiaomi handbook); 27 disabled by 2026-11-09. Change log: `tvs/redmi/changes.md` |
+| How it is used | Only to reach the Jio Hybrid STB on **HDMI 1** (CEC on, the box shows up as a CEC device). No streaming apps. Home is our own `io.github.lettuceketchup.hdmihome` (`tvs/redmi/hdmi-home/`): boots straight to HDMI 1; the PatchWall remote button (Android `BUTTON_5`) acts as Home. Bootloader locked, no root. |
+
 ## How the TVs are used
 
 Applies to both TVs; note any differences per TV here.
