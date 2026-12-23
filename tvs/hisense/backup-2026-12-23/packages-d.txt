@@ -1,0 +1,15 @@
+package:android.autoinstalls.config.google.gtvpai
+package:com.android.printspooler
+package:com.google.android.apps.tv.dreamx
+package:com.google.android.apps.tv.launcherx
+package:com.google.android.feedback
+package:com.google.android.marvin.talkback
+package:com.google.android.play.games
+package:com.google.android.videos
+package:com.hisense.alexa
+package:com.hisense.hibrowser
+package:com.hisense.storemode
+package:com.mediatek.AirplayAPK
+package:com.mediatek.partner.airplay
+package:com.vt.tv.homekitproxy
+package:fusion.android.tv.demo

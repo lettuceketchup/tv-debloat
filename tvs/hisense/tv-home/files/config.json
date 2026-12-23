@@ -1,0 +1,404 @@
+{
+  "wallpaper": {
+    "minutes": 10,
+    "order": "list",
+    "animation": "fade",
+    "seconds": 0.9,
+    "pictures": [
+      {
+        "file": "4k-by-vinci-v.jpg",
+        "id": "2478162218",
+        "video": "4k-by-vinci-v.mp4"
+      },
+      {
+        "file": "art-1.jpg",
+        "id": "2230132661",
+        "video": "art-1.mp4"
+      },
+      {
+        "file": "art-2.jpg",
+        "id": "2863595701",
+        "video": "art-2.mp4"
+      },
+      {
+        "file": "chill-ocean.jpg",
+        "id": "2933386637",
+        "video": "chill-ocean.mp4"
+      },
+      {
+        "file": "country-stroll.jpg",
+        "id": "2000029791",
+        "video": "country-stroll.mp4"
+      },
+      {
+        "file": "foggy-forest.jpg",
+        "id": "2142532648",
+        "video": "foggy-forest.mp4"
+      },
+      {
+        "file": "in-the-early-morning-forest.jpg",
+        "id": "1959836574",
+        "video": "in-the-early-morning-forest.mp4"
+      },
+      {
+        "file": "into-the-woods.jpg",
+        "id": "1487388360",
+        "video": "into-the-woods.mp4"
+      },
+      {
+        "file": "moon-shower.jpg",
+        "id": "2214537091",
+        "video": "moon-shower.mp4"
+      },
+      {
+        "file": "ocean-painting.jpg",
+        "id": "1883906261",
+        "video": "ocean-painting.mp4"
+      },
+      {
+        "file": "rain.jpg",
+        "id": "1444077782",
+        "video": "rain.mp4"
+      },
+      {
+        "file": "sanctuary-under-the-sea-4k.jpg",
+        "id": "2389298730",
+        "video": "sanctuary-under-the-sea-4k.mp4"
+      },
+      {
+        "file": "souredappleclouds.jpg",
+        "id": "1948961570",
+        "video": "souredappleclouds.mp4"
+      },
+      {
+        "file": "seashore.jpg",
+        "title": "Seashore",
+        "id": "1224673467",
+        "video": "seashore.mp4"
+      },
+      {
+        "file": "red-samurai-4k.jpg",
+        "title": "Red Samurai 4K",
+        "id": "3319303515",
+        "video": "red-samurai-4k.mp4"
+      },
+      {
+        "file": "the-unknown-nolightning.jpg",
+        "title": "The Unknown (NoLightning)",
+        "id": "1134412710",
+        "video": "the-unknown-nolightning.mp4"
+      },
+      {
+        "file": "cabin.jpg",
+        "title": "Cabin",
+        "id": "1198839373",
+        "video": "cabin.mp4"
+      },
+      {
+        "file": "ancient-skull.jpg",
+        "title": "Ancient Skull",
+        "id": "1199910952",
+        "video": "ancient-skull.mp4"
+      },
+      {
+        "file": "a-lonely-dog-2560-x-1440.jpg",
+        "title": "A Lonely Dog [ 2560 x 1440 ]",
+        "id": "1206038439",
+        "video": "a-lonely-dog-2560-x-1440.mp4"
+      },
+      {
+        "file": "faded-memories-update.jpg",
+        "title": "Faded Memories (Update)",
+        "id": "1498197700",
+        "video": "faded-memories-update.mp4"
+      },
+      {
+        "file": "post-apocalyptic-fireplace-kiiyoshi.jpg",
+        "title": "Post Apocalyptic Fireplace (Kiiyoshi)",
+        "id": "1569133561",
+        "video": "post-apocalyptic-fireplace-kiiyoshi.mp4"
+      },
+      {
+        "file": "fantasy-world.jpg",
+        "title": "Fantasy World",
+        "id": "1582915184",
+        "video": "fantasy-world.mp4"
+      },
+      {
+        "file": "tiny-planet.jpg",
+        "title": "Tiny Planet",
+        "id": "1929745711",
+        "video": "tiny-planet.mp4"
+      },
+      {
+        "file": "nature-in-a-lightbulb.jpg",
+        "title": "Nature in a Lightbulb",
+        "id": "1975950854",
+        "video": "nature-in-a-lightbulb.mp4"
+      },
+      {
+        "file": "cloud-ring.jpg",
+        "title": "Cloud Ring",
+        "id": "2044892239",
+        "video": "cloud-ring.mp4"
+      },
+      {
+        "file": "forest-4k.jpg",
+        "title": "Forest [4k]",
+        "id": "2111495079",
+        "video": "forest-4k.mp4"
+      },
+      {
+        "file": "lone-samurai-sekiro.jpg",
+        "title": "Lone_Samurai_Sekiro",
+        "id": "2130919433",
+        "video": "lone-samurai-sekiro.mp4"
+      },
+      {
+        "file": "mountain-clock-and-audio-elegant-clean-l.jpg",
+        "title": "Mountain Clock and Audio - Elegant Clean Look",
+        "id": "2234989491",
+        "video": "mountain-clock-and-audio-elegant-clean-l.mp4"
+      },
+      {
+        "file": "portal-to-a-new-world.jpg",
+        "title": "Portal to a New World",
+        "id": "2349470260",
+        "video": "portal-to-a-new-world.mp4"
+      },
+      {
+        "file": "sealed.jpg",
+        "title": "Sealed",
+        "id": "2504353624",
+        "video": "sealed.mp4"
+      },
+      {
+        "file": "waiting-in-the-trainstation.jpg",
+        "title": "夕、waiting in the trainstation",
+        "id": "2504404939",
+        "video": "waiting-in-the-trainstation.mp4"
+      },
+      {
+        "file": "dragon-slayer.jpg",
+        "title": "Dragon Slayer",
+        "id": "2627236541",
+        "video": "dragon-slayer.mp4"
+      },
+      {
+        "file": "metallic-angel-wlop-4k.jpg",
+        "title": "Metallic Angel - WLOP 4K",
+        "id": "2648127118",
+        "video": "metallic-angel-wlop-4k.mp4"
+      },
+      {
+        "file": "into-the-night.jpg",
+        "title": "Into the night",
+        "id": "2742178624",
+        "video": "into-the-night.mp4"
+      },
+      {
+        "file": "memories-of-you.jpg",
+        "title": "Memories of You.",
+        "id": "2764215012",
+        "video": "memories-of-you.mp4"
+      },
+      {
+        "file": "watchers-of-the-eternal-falls-4k.jpg",
+        "title": "Watchers of the Eternal Falls [4K]",
+        "id": "2807470263",
+        "video": "watchers-of-the-eternal-falls-4k.mp4"
+      },
+      {
+        "file": "samurai-art.jpg",
+        "title": "Samurai Art",
+        "id": "2855305102",
+        "video": "samurai-art.mp4"
+      },
+      {
+        "file": "samurai.jpg",
+        "title": "Samurai",
+        "id": "2881025374",
+        "video": "samurai.mp4"
+      },
+      {
+        "file": "yin-and-yang-kiiyoshi.jpg",
+        "title": "Yin and Yang (Kiiyoshi)",
+        "id": "2918418687",
+        "video": "yin-and-yang-kiiyoshi.mp4"
+      },
+      {
+        "file": "space-odyssey-city.jpg",
+        "title": "space odyssey city",
+        "id": "2940275165",
+        "video": "space-odyssey-city.mp4"
+      },
+      {
+        "file": "picture.jpg",
+        "title": "コーラ [蒼い星の夜明け完成]",
+        "id": "2973986832",
+        "video": "picture.mp4"
+      },
+      {
+        "file": "running-water.jpg",
+        "title": "Running water",
+        "id": "3238389972",
+        "video": "running-water.mp4"
+      },
+      {
+        "file": "picture-2.jpg",
+        "title": "是扶苏吖-雨天",
+        "id": "3240574866",
+        "video": "picture-2.mp4"
+      },
+      {
+        "file": "in-the-begining.jpg",
+        "title": "In the begining",
+        "id": "3258133681",
+        "video": "in-the-begining.mp4"
+      },
+      {
+        "file": "lonely-cat.jpg",
+        "title": "Lonely Cat",
+        "id": "3289988463",
+        "video": "lonely-cat.mp4"
+      },
+      {
+        "file": "genshin.jpg",
+        "title": "协奏进行曲—Genshin 甘雨（喜欢的话记得给个五星/点赞哦~(灬º‿º灬)♡）",
+        "id": "3304642534"
+      },
+      {
+        "file": "picture-3.jpg",
+        "title": "杀招 - 暗漩",
+        "id": "3336998994",
+        "video": "picture-3.mp4"
+      },
+      {
+        "file": "picture-4.jpg",
+        "title": "就这样吧",
+        "id": "3375392695",
+        "video": "picture-4.mp4"
+      },
+      {
+        "file": "4k.jpg",
+        "title": "宗庙丘墟4K(有声)",
+        "id": "3381294645",
+        "video": "4k.mp4"
+      },
+      {
+        "file": "solar-system.jpg",
+        "title": "Solar System",
+        "id": "793602574",
+        "video": "solar-system.mp4"
+      },
+      {
+        "file": "gargantua-bgm.jpg",
+        "title": "gargantua 卡冈图雅黑洞 加上BGM并减小视频大小",
+        "id": "827148653",
+        "video": "gargantua-bgm.mp4"
+      },
+      {
+        "file": "ori-de-silent.jpg",
+        "title": "Ori DE Silent",
+        "id": "837761056",
+        "video": "ori-de-silent.mp4"
+      },
+      {
+        "file": "post-apocalyptic-nature-scene-1080p-60fp.jpg",
+        "title": "Post Apocalyptic Nature Scene 1080p 60fps",
+        "id": "917043694",
+        "video": "post-apocalyptic-nature-scene-1080p-60fp.mp4"
+      },
+      {
+        "file": "mountain-with-stars-1k-60fps.jpg",
+        "title": "Mountain with Stars [1K 60FPS]",
+        "id": "959093204",
+        "video": "mountain-with-stars-1k-60fps.mp4"
+      }
+    ]
+  },
+  "dim": 0,
+  "columns": 7,
+  "otherRowsOpacity": 45,
+  "inputs": [
+    {
+      "id": "com.hisense.tv.hitvinput/.hdmi.HdmiTvInputService/HW4",
+      "name": "PC",
+      "background": "input-pc.png"
+    },
+    {
+      "id": "com.hisense.tv.hitvinput/.hdmi.HdmiTvInputService/HW5",
+      "name": "Airtel Xstream",
+      "background": "input-airtel.png"
+    }
+  ],
+  "apps": [
+    {
+      "id": "com.google.android.youtube.tv"
+    },
+    {
+      "id": "com.netflix.ninja"
+    },
+    {
+      "id": "com.google.android.youtube.tvmusic"
+    },
+    {
+      "id": "com.apple.atve.androidtv.appletv"
+    },
+    {
+      "id": "com.crunchyroll.crunchyroid"
+    },
+    {
+      "id": "org.jellyfin.androidtv"
+    },
+    {
+      "id": "com.jio.media.stb.ondemand"
+    },
+    {
+      "id": "in.startv.hotstar"
+    },
+    {
+      "id": "com.amazon.amazonvideo.livingroom"
+    },
+    {
+      "id": "com.sonyliv"
+    },
+    {
+      "id": "com.spotify.tv.android"
+    },
+    {
+      "id": "com.valvesoftware.steamlink"
+    },
+    {
+      "id": "org.videolan.vlc"
+    },
+    {
+      "id": "com.graymatrix.did"
+    },
+    {
+      "id": "com.anilab.android.tv"
+    },
+    {
+      "id": "com.android.vending"
+    }
+  ],
+  "hide": [
+    "com.spocky.projengmenu",
+    "com.hisense.tv.protector",
+    "com.mediatek.wwtv.tvcenter",
+    "com.vt.miracast",
+    "com.vt.tv.mediacenter",
+    "com.alphainventor.filemanager",
+    "com.balaji.alt",
+    "com.discoveryplus.tv.android",
+    "com.mxtech.videoplayer.television",
+    "com.yablio.sendfilestotv"
+  ],
+  "screensaver": {
+    "minutes": 5,
+    "background": "wallpaper",
+    "clock": "under",
+    "position": "right"
+  },
+  "status": "side"
+}
