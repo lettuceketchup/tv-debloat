@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TV wallpapers</title><link rel="icon" href="/icon">
+<style>
+:root{color-scheme:dark;--bg:#0f141d;--card:#1a2230;--line:#2c3749;--text:#e8edf5;--dim:#9aa7ba;--on:#4c9bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,"Segoe UI",sans-serif}
+main{max-width:1500px;margin:auto;padding:20px 24px 80px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:28px 0 10px}h2 button{margin-left:14px}h2 small{color:var(--dim);font-weight:400;margin-left:8px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.head{display:flex;gap:10px;align-items:center;margin-bottom:16px}.head h1{flex:1}
+label{display:grid;gap:4px;color:var(--dim);font-size:13px}
+input,select,button{font:inherit;color:var(--text);background:#111825;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}button:hover{border-color:var(--on)}button.main{background:#1f6fd6;border-color:#1f6fd6;font-weight:600}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.c img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.c p{margin:0;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.c .b{display:flex;gap:6px;padding:0 8px 8px}.c .b button{flex:auto;padding:4px 6px;font-size:13px;white-space:nowrap}
+.mine .c{cursor:grab}.off img,.off video{opacity:.25}.drag{opacity:.4}.over{outline:2px solid var(--on)}
+.n{position:absolute;left:8px;top:8px;background:#000a;border-radius:20px;padding:1px 9px;font-size:13px}
+#msg{white-space:pre-line;min-height:22px;margin:10px 2px;color:var(--dim)}#msg.bad{color:#ff8f8f}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:14px 0}.tabs button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;padding:9px 14px;color:var(--dim);font-size:16px}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--on);font-weight:600}.tabs b,.seg b{font-weight:400;color:var(--dim);margin-left:4px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}.seg button[aria-pressed=true]{background:#1f3a5f;border-color:var(--on);z-index:1}
+.step{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}.step p{margin:0;flex:1;min-width:260px;color:var(--dim)}.step p b{color:var(--text)}
+.c .pic{position:relative;aspect-ratio:16/9;background:#000}.c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yes{border-color:var(--on)}.yes .n{background:#1f6fd6}.c label{display:flex;gap:6px;align-items:center;flex:1;color:var(--text);cursor:pointer}.c input{width:17px;height:17px;padding:0;accent-color:var(--on)}
+#pane{position:fixed;right:0;top:0;bottom:0;width:min(370px,100vw);background:var(--card);border-left:1px solid var(--line);padding:18px 16px;overflow-y:auto;z-index:10}
+@media(min-width:900px){.open{padding-right:370px}}
+#pane h2{display:flex;align-items:center;margin:0 0 14px}#pane h2 span{flex:1}#pane small{color:var(--dim)}#pane progress{width:100%;height:6px;display:block;margin:8px 0;accent-color:var(--on)}
+.run{border-top:1px solid var(--line);padding:12px 0}.run summary{cursor:pointer}.run>.err{display:block}.run>.err,.i.fail small{color:#ff8f8f!important}
+.i{display:grid;grid-template-columns:64px 1fr;gap:0 10px;align-items:center;margin:9px 0}.i>.p{width:64px;aspect-ratio:16/9;background:#0008;border-radius:5px;overflow:hidden}.i img{width:100%;height:100%;object-fit:cover;display:block}
+.i div{min-width:0}.i b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.i small{display:block}#pane .i progress{height:4px;margin:4px 0 0}.i.done small{color:#7fd6a0!important}.i.wait,.i.skip{opacity:.6}
+.empty{color:var(--dim);padding:40px 0;text-align:center}[hidden]{display:none!important}
+</style>
+<main>
+<div class="head"><h1>TV wallpapers</h1><small id="room" style="color:var(--dim)"></small><button id="show">Progress</button><input id="addr" aria-label="TV address" placeholder="TV address, e.g. 192.168.1.x:5555" size="22"></div>
+<div class="tabs" role="tablist"><button role="tab" data-t="choose">1. Choose<b></b></button><button role="tab" data-t="import">2. Import to the TV<b></b></button><button role="tab" data-t="tv">On the TV<b></b></button><button role="tab" data-t="settings">Settings<b></b></button></div>
+<div id="msg" role="status"></div>
+
+<section id="choose">
+<div class="step"><p id="cinfo"></p><button class="main" id="convert"></button></div>
+<div class="bar" style="margin-bottom:12px"><div class="seg" id="which"><button data-w="new">Not decided<b></b></button><button data-w="want">Wanted<b></b></button><button data-w="skip">Hidden<b></b></button><button data-w="all">All<b></b></button></div>
+<label>Search<input id="q" type="search"></label><label>Playlist<select id="list"><option value="">All</option></select></label><button id="rest"></button></div>
+<div class="grid" id="cat"></div></section>
+
+<section id="import">
+<div class="step"><p id="iinfo"></p><button class="main" id="bring"></button></div>
+<div class="grid" id="ready"></div></section>
+
+<section id="tv">
+<div class="step"><p id="tinfo"></p><button id="tidy">Hidden to the bottom</button><label class="btn">Add a picture file<input id="file" type="file" accept="image/*" multiple></label><button class="main" id="send">Send changes to the TV</button></div>
+<div class="grid mine" id="mine"></div></section>
+
+<section id="settings"><div class="bar">
+<label>Change every (minutes)<input id="minutes" type="number" min="1" max="1440" style="width:110px"></label>
+<label>Order<select id="order"><option value="shuffle">Shuffle</option><option value="list">My order</option></select></label>
+<label>Animation<select id="animation"><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="none">None</option></select></label>
+<label>Animation length (seconds)<input id="seconds" type="number" min="0.2" max="5" step="0.1" style="width:110px"></label>
+<label>Moving wallpapers<select id="moving"><option value="true">Play</option><option value="false">Show as stills</option></select></label>
+<label>Screensaver after (minutes, 0 = off)<input id="after" type="number" min="0" max="240" style="width:110px"></label>
+<label>Screensaver shows<select id="background"><option value="black">Clock on black</option><option value="wallpaper">Clock on wallpaper</option></select></label>
+<label>Top-right clock<select id="status"><option value="below">Date below</option><option value="line">One line</option><option value="side">Side by side</option><option value="bare">No box</option><option value="inline">Date beside</option></select></label>
+<label>Screensaver clock<select id="clock"><option value="side">Side by side</option><option value="split">Side by side, bold time</option><option value="under">Line under the time</option><option value="light">Light</option><option value="bold">Bold</option><option value="serif">Serif</option><option value="stacked">Stacked</option></select></label>
+<label>Screensaver clock position<select id="position"><option value="left">Bottom left</option><option value="center">Centre</option><option value="right">Bottom right</option></select></label>
+</div>
+<p style="color:var(--dim)">Changes here reach the TV when you press Send changes to the TV on the On the TV tab.</p></section>
+</main>
+<aside id="pane" aria-label="Progress" hidden><h2><span>Progress</span><button id="stop" hidden>Stop after these</button><button id="close" aria-label="Close">✕</button></h2><div id="now"></div><div id="past"></div></aside>
+<script>
+const $=i=>document.getElementById(i),T="%TOKEN%",wait=ms=>new Promise(r=>setTimeout(r,ms));let S={},W,V,C={},R={},cat=[],from=null,which="new",free=null,busy=false,saving=Promise.resolve();
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").className=bad?"bad":""},mb=b=>b<1e6?"under 1 MB":Math.round(b/1e6)+" MB";
+async function api(p,body,h={}){const r=await fetch("/"+p,body===undefined?{}:{method:"POST",body:body instanceof Blob?body:JSON.stringify(body),headers:{"X-Token":T,...h}});const j=await r.json();if(r.status===403)location.reload(); // the server was started again
+ if(!r.ok)throw Error(j.error);return j}
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},btn=(t,f,p={})=>el("button",{textContent:t,onclick:f,...p});
+const save=()=>saving=saving.then(async()=>{await api("save",{wallpaper:W,screensaver:V,status:$("status").value});const s=await api("state");S.sent=s.sent;R=s.ready;S.size=s.size;counts()}).catch(e=>say("Not saved: "+e.message,1));
+
+// Where a Wallpaper Engine wallpaper stands: on (moving on the TV), skip (hidden here), ready (converted), want, still (a still on the TV), new
+const pic=id=>W.pictures.find(p=>p.id===id),stand=id=>{const p=pic(id);return p&&p.video?"on":C[id]==="skip"?"skip":R[id]?"ready":go(id)?"want":p?"still":"new"},go=id=>C[id]==="want"||C[id]==="still"; // wanted, moving or still
+async function set(ids,as){const was={...C};for(const i of ids)as?C[i]=as:delete C[i];counts();try{await api("choose",{ids,as})}catch(e){C=was;all();say(e.message,1)}}
+
+// The picture of a tile; the video plays while the pointer or the focus is on it
+function view(img,video,...k){const b=el("div",{className:"pic"},el("img",{src:img,alt:"",loading:"lazy",draggable:false}),...k),stop=()=>b.querySelector("video")?.remove();
+ if(video){b.onmouseenter=()=>{stop();b.insertBefore(el("video",{src:video,muted:true,loop:true,autoplay:true}),b.children[1])};b.onmouseleave=stop}return b}
+const badge=t=>el("span",{className:"n",textContent:t}),name=t=>el("p",{textContent:t,title:t});
+
+function tab(t){for(const s of document.querySelectorAll("section"))s.hidden=s.id!==t;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.t===t);location.hash=t}
+for(const b of document.querySelectorAll(".tabs button"))b.onclick=()=>{say("");tab(b.dataset.t);all()};
+
+function counts(){
+ const n={on:0,want:0,skip:0,new:0,ready:0,still:0};for(const c of cat)n[stand(c.id)]++;const ids=Object.keys(R).filter(i=>stand(i)==="ready"),tick=ids.filter(go),size=tick.reduce((a,i)=>a+R[i].size,0);
+ const put=(t,v)=>document.querySelector(`[data-t=${t}] b`).textContent=v;put("choose",n.new?"("+n.new+" to decide)":"");put("import",ids.length?"("+ids.length+")":"");put("tv","("+W.pictures.length+")");
+ for(const b of $("which").children){b.setAttribute("aria-pressed",b.dataset.w===which);b.lastChild.textContent="("+(b.dataset.w==="all"?cat.length:n[b.dataset.w])+")"}
+ if(!busy){const w=cat.filter(c=>stand(c.id)==="want"),live=w.filter(c=>c.kind!=="video"),k=live.filter(c=>C[c.id]==="want").length,m=Math.ceil((Math.ceil(k/2)*42+Math.ceil((live.length-k)/4)*10+(n.want-live.length)*5+(live.length?15:0))/60);
+  $("cinfo").replaceChildren(...n.want?[el("b",{textContent:n.want+" wanted"}),`, not converted yet. About ${m} minute${m>1?"s":""}.`+(live.length?" Wallpaper Engine restarts before and after. Keep the laptop awake.":"")]:["Pick Moving or Still for the wallpapers you want. Hide the ones you don't care about, and they won't show up here again."])}
+ $("convert").textContent=n.want?"Convert "+n.want:"Convert";$("convert").disabled=busy||!n.want;
+ $("iinfo").replaceChildren(...ids.length?[el("b",{textContent:tick.length+" of "+ids.length+" ticked"}),tick.length?`, ${mb(size)}. Point at one to see it move.`:". Tick the ones to put on the TV."]:[]);$("bring").textContent=tick.length?"Import "+tick.length+" to the TV":"Import to the TV";$("bring").disabled=busy||!tick.length;
+ const h=W.pictures.filter(p=>p.hidden).length;$("tinfo").replaceChildren(el("b",{textContent:S.sent===false?"Changed here, not on the TV yet. ":""}),`${W.pictures.length-h} showing`+(h?`, ${h} hidden`:"")+`, ${mb(S.size)}. Drag to reorder. Remove keeps the converted copy on the laptop.`);
+ $("send").disabled=busy||S.sent===true;$("room").textContent=free?(free/1e9).toFixed(1)+" GB free on the TV":""}
+
+function tile(c){const a=stand(c.id),box=el("div",{className:"c"+(a==="skip"?" off":a==="want"?" yes":"")}),to=as=>async()=>{const p=set([c.id],as);box.replaceWith(tile(c));await p}; // stays in place until the list is drawn again, so the next one doesn't jump under the pointer
+ box.append(view("/preview/"+c.id,null,badge({want:C[c.id]==="still"?"wanted, still":"wanted, moving",skip:"hidden",ready:"converted",on:"on the TV",still:"still on the TV"}[a]||c.kind)),name(c.title),
+  el("div",{className:"b"},...{new:[btn("Moving",to("want"),{title:"Put it on the TV as a moving wallpaper"}),btn("Still",to("still"),{title:"Put it on the TV as a still picture"}),btn("Hide",to("skip"))],still:[btn("Make it move",to("want"))],want:[btn("Not wanted",to("")),C[c.id]==="still"?btn("Moving",to("want")):btn("Still",to("still"))],skip:[btn("Bring back",to(""))],ready:[btn("See it under Import",()=>{tab("import");all()})],on:[btn("On the TV",null,{disabled:true})]}[a]));return box}
+let shown=[];
+function choose(){const q=$("q").value.toLowerCase(),l=$("list").value;shown=cat.filter(c=>c.title.toLowerCase().includes(q)&&(!l||c.lists.includes(l))&&(which==="all"||stand(c.id)===which));
+ $("cat").replaceChildren(...shown.map(tile));if(!shown.length)$("cat").replaceChildren(el("div",{className:"empty",style:"grid-column:1/-1",textContent:which==="new"&&!q&&!l?"Nothing left to decide. New wallpapers you install show up here.":"Nothing here."}));
+ $("rest").hidden=which!=="new"||!shown.length;$("rest").textContent="Hide all still undecided"}
+function imports(){const ids=Object.keys(R).filter(i=>stand(i)==="ready").sort((a,b)=>go(b)-go(a));
+ $("ready").replaceChildren(...ids.map(i=>{const on=go(i),st=R[i].still,box=el("div",{className:"c"+(on?" yes":"")}),t=el("input",{type:"checkbox",checked:on,onchange:()=>{set([i],t.checked?"want":"");box.classList.toggle("yes",t.checked)}});
+  box.append(view("/ready/"+i+".jpg",st?null:"/ready/"+i+".mp4",badge((st?"still":"moving, "+mb(R[i].size))+(pic(i)?" · replaces the one there":""))),name(R[i].title),el("div",{className:"b"},el("label",{},t,"Import"),btn(st?"Make it move":"Make it a still",async()=>{await set([i],st?"move":"still");if(st)C[i]="want";show(await api("state"));if(st)say("It is wanted again: convert it under Choose.")},{title:st?"Goes back to Choose, to be converted as a moving wallpaper":"Drops the video and keeps its picture. To get it back, convert it again"}),btn("Hide",()=>{set([i],"skip");imports()},{title:"Keeps the converted copy; find it under Choose, Hidden"})));return box}));
+ if(!ids.length)$("ready").replaceChildren(el("div",{className:"empty",style:"grid-column:1/-1",textContent:"Nothing converted is waiting. Choose some wallpapers and press Convert."}))}
+function mine(){
+ $("mine").replaceChildren(...W.pictures.map((p,i)=>{
+  const done=()=>{all();save()},move=d=>{const j=i+d;if(j<0||j>=W.pictures.length)return;[W.pictures[i],W.pictures[j]]=[W.pictures[j],W.pictures[i]];done()};
+  const c=el("div",{className:"c"+(p.hidden?" off":""),draggable:true},view("/pic/"+encodeURIComponent(p.file),p.video&&!p.still?"/pic/"+encodeURIComponent(p.video):null,badge((i+1)+(p.video?p.still?" · still":" · moving":""))),name(p.title||p.file.replace(/\.jpg$/,"").replaceAll("-"," ")),
+   el("div",{className:"b"},btn("◀",()=>move(-1),{ariaLabel:"Move earlier"}),btn("▶",()=>move(1),{ariaLabel:"Move later"}),
+   btn(p.hidden?"Show":"Hide",()=>{p.hidden?delete p.hidden:p.hidden=true;done()}),...(p.video?[btn(p.still?"Play":"Still",()=>{p.still?delete p.still:p.still=true;done()},{title:p.still?"Play it as a moving wallpaper":"Show it as a still picture"})]:[]),btn("Remove",()=>{if(!p.id&&!confirm("Remove this picture? There is no converted copy to bring back."))return;W.pictures.splice(i,1);done()})));
+  c.ondragstart=()=>{from=i;c.classList.add("drag")};c.ondragend=()=>{from=null;mine()};c.ondragover=e=>{if(from!==null){e.preventDefault();c.classList.add("over")}};c.ondragleave=()=>c.classList.remove("over");
+  c.ondrop=e=>{e.preventDefault();const[x]=W.pictures.splice(from,1);W.pictures.splice(i,0,x);from=null;done()};return c}))}
+function all(){choose();imports();mine();counts()}
+
+// The progress pane: the run that is going on, or was last, and the ones before it folded up below
+const TITLE={convert:["Converting","Converted"],import:["Importing to the TV","Imported to the TV"],push:["Sending changes to the TV","Sent changes to the TV"]};
+function card(j){const at=new Date(j.started*1000),bar=el("progress"),left=el("small"),head=el("b"),err=el("small",{className:"err"}),rows=j.items.map(i=>{
+  const p=el("progress"),t=el("small"),x=el("div",{},el("b",{textContent:i.title,title:i.title}),t,p),row=el("div",{},el("div",{className:"p"},...(i.img?[el("img",{src:i.img,alt:"",onerror:e=>e.target.remove()})]:[])),x);return i=>{row.className="i "+i.state;t.textContent=i.text;p.hidden=i.state!=="run";p.value=i.part;return row}});
+ const draw=j=>{const part=j.items.reduce((a,i)=>a+(["fail","skip"].includes(i.state)?1:i.part),0)/(j.items.length||1),s=Date.now()/1000-j.started,m=s/part*(1-part);
+  head.textContent=TITLE[j.kind][j.ended&&!(j.errors.length&&j.kind!=="convert")?1:0]+(j.ended&&j.errors.length&&j.kind!=="convert"?": not finished":"");bar.hidden=!!j.ended;if(part)bar.value=part;else bar.removeAttribute("value");
+  left.textContent=(j.ended?at.toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" · ":j.text+(j.stop?", stopping":"")+" · ")+j.items.filter(i=>i.state==="done").length+" of "+j.items.length+" done"+(j.items.some(i=>i.state==="fail")?", "+j.items.filter(i=>i.state==="fail").length+" failed":"")+(!j.ended&&part>.1&&s>8?" · about "+(m<60?Math.ceil(m/5)*5+" seconds":Math.ceil(m/60)+" min")+" left":"");
+  err.textContent=j.ended?j.errors.filter(e=>!j.items.some(i=>i.state==="fail"&&e.endsWith(": "+i.text))).join("\n"):"";j.items.forEach((i,k)=>rows[k](i))};
+ draw(j);return{draw,top:[head,el("br"),left],rest:[bar,err,...j.items.map((i,k)=>rows[k](i))]}}
+const whole=j=>{const c=card(j);return el("div",{className:"run"},...c.top,...c.rest)},fold=j=>{const c=card(j);return el("details",{className:"run"},el("summary",{},...c.top),...c.rest)};
+function pane(on){$("pane").hidden=!on;document.body.classList.toggle("open",on)}
+function past(){const[a,...b]=S.runs;$("now").replaceChildren(a?whole(a):el("small",{textContent:"Nothing converted or sent yet."}));$("past").replaceChildren(...b.map(fold))}
+$("show").onclick=()=>pane($("pane").hidden);$("close").onclick=()=>{pane(false);$("show").focus()};
+
+async function follow(){ // shows a running job; converting leaves the page usable, sending doesn't, as an edit then could undo it
+ busy=true;const m=document.querySelector("main");let j,c,n;counts();pane(true);$("past").replaceChildren(...S.runs.map(fold));
+ try{while((j=await api("job")).running){const conv=j.kind==="convert";m.inert=!conv;$("stop").hidden=!conv;
+   if(!c||n!==j.items.length){n=j.items.length;c=card(j);$("now").replaceChildren(el("div",{className:"run"},...c.top,...c.rest))}else c.draw(j);
+   if(conv)$("cinfo").textContent="Converting. You can go on choosing; what you add now waits for the next time.";await wait(700)}
+ }finally{busy=false;m.inert=false;$("stop").hidden=true}
+ if(j.free)free=j.free;await saving;show(await api("state"));past();if(j.kind==="convert"&&Object.keys(R).some(go))tab("import");
+ say([j.text+(j.errors.length?". These didn't work:":j.kind!=="convert"?". The TV shows it the next time you open the home screen.":". Check them here, then import them."),...j.errors].join("\n"),j.errors.length>0)}
+const run=(what,body)=>async()=>{try{say("");await saving;await api(what,body?body():{});await follow()}catch(e){say(e.message,1)}};
+$("convert").onclick=run("convert");$("bring").onclick=run("import",()=>({address:$("addr").value.trim()}));$("stop").onclick=()=>api("stop",{}).catch(e=>say(e.message,1));
+$("rest").onclick=()=>{const ids=shown.filter(c=>stand(c.id)==="new").map(c=>c.id);if(ids.length&&confirm("Hide "+ids.length+" wallpapers? You can bring them back under Hidden.")){set(ids,"skip");all()}};
+for(const b of $("which").children)b.onclick=()=>{which=b.dataset.w;choose();counts()};
+$("tidy").onclick=()=>{W.pictures=[...W.pictures.filter(p=>!p.hidden),...W.pictures.filter(p=>p.hidden)];all();save()};
+$("q").oninput=$("list").onchange=choose;
+$("file").onchange=async e=>{for(const f of e.target.files)try{const t=f.name.replace(/\.\w+$/,"");W.pictures.push({file:(await api("picture",f,{"X-Title":encodeURIComponent(t)})).file,title:t});all();save()}catch(x){say(f.name+": "+x.message,1)}e.target.value=""};
+for(const k of["minutes","order","animation","seconds"])$(k).onchange=e=>{if(!e.target.checkValidity()||!e.target.value)return say("Enter a value between "+e.target.min+" and "+e.target.max,1);W[k]=e.target.type==="number"?+e.target.value:e.target.value;save()};
+$("after").onchange=e=>{if(!e.target.checkValidity()||!e.target.value)return say("Enter a value between 0 and 240",1);V.minutes=+e.target.value;save()};$("status").onchange=save;$("moving").onchange=e=>{W.moving=e.target.value==="true";save()};for(const k of["background","clock","position"])$(k).onchange=e=>{V[k]=e.target.value;save()};
+$("send").onclick=run("push",()=>({address:$("addr").value.trim()}));
+function show(s){S=s;W=s.wallpaper;C=s.choices;R=s.ready;if(s.free)free=s.free;$("status").value=s.status;V=s.screensaver;$("after").value=V.minutes;$("background").value=V.background;$("clock").value=V.clock||"light";$("position").value=V.position||"left";$("moving").value=W.moving!==false;for(const k of["minutes","order","animation","seconds"])$(k).value=W[k];all()}
+setInterval(()=>fetch("/job").catch(()=>{}),30000); // the server stops once no page has asked for 10 minutes
+(async()=>{const at=location.hash.slice(1);tab(["choose","import","tv","settings"].includes(at)?at:"choose");const s=await api("state");$("addr").value=s.address;cat=await api("catalog");for(const l of[...new Set(cat.flatMap(c=>c.lists))].sort())$("list").append(el("option",{textContent:l}));show(s);past();
+ if(s.job.running)await follow();else if(s.address){const m=document.querySelector("main");m.inert=true;say("Checking the TV for changes…"); // edits made before this ends could undo the TV's
+  try{const t=await api("pull",{address:s.address});show(t);say(t.changed?"Brought in the changes you made on the TV.":"")}catch{say("The TV isn't reachable, so this shows what is saved here.")}m.inert=false}})().catch(e=>say(e.message,1));
+</script></html>

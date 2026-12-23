@@ -1,1 +1,9 @@
 tvs/haier/wallpapers/
+tvs/hisense/tv-home/files/wallpapers/
+tvs/hisense/tv-home/tv-address.txt
+__pycache__/
+tvs/hisense/tv-home/choices.json
+tvs/hisense/tv-home/engine-settings.json
+tvs/hisense/tv-home/converted/
+tvs/hisense/tv-home/sent.json
+tvs/hisense/tv-home/runs.json
